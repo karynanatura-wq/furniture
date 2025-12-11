@@ -27,7 +27,7 @@
     p.lead{margin:0;color:#7b6b59;font-size:14px}
 
     /* grid of product tiles */
-    .grid{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .grid{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
     .tile{background:#E9E9E9;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:var(--box-shadow);min-height:96px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease;border:3px solid transparent}
     .tile img{max-width:72%;max-height:64px;object-fit:contain;opacity:0.85}
     .tile .label{font-size:12px;margin-top:8px;color:#5a4b3a}
@@ -67,21 +67,28 @@
       100%{transform:translateY(110vh) rotate(720deg) translateX(120px);opacity:1}
     }
     @media (min-width:600px){
-      .grid{grid-template-columns:repeat(6,1fr);gap:18px}
+      .grid{grid-template-columns:repeat(2,1fr);gap:18px}
       .tile{min-height:120px;padding:16px}
       .box{width:140px;height:100px}
+    }
     }
 
     /* small helpers */
     .hidden{display:none}
 
-  </style>
+    .car-wrap{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:130;display:flex;align-items:center;gap:12px;}
+    .car-move{width:120px;animation:drive 4s linear infinite;}
+    .checkmark{font-size:40px;color:var(--green-deep);animation:float 4s linear infinite;}
+    @keyframes drive{0%{transform:translateX(-150px);}100%{transform:translateX(110vw);}}
+    @keyframes float{0%{transform:translateX(-150px) translateY(-20px);}100%{transform:translateX(110vw) translateY(-20px);}}
+</style>
 </head>
 <body>
   <div class="app" id="root">
     <div class="app-inner">
       <header>
-        <h1>Living room Furniture</h1>
+        <h1>Пастельний меблевий магазин</h1>
+        <p class="lead">Натисніть на товар, щоб додати його у коробку</p>
       </header>
 
       <main style="width:100%;max-width:960px;">
@@ -106,12 +113,12 @@
   <script>
     (function(){
       const products = [
-        {id:'chair2',label:'chairs', img:'chair2.png'},
-        {id:'sofa',label:'sofas', img:'sofa.png'},
-        {id:'shelves',label:'shelves', img:'shelves.png'},
-        {id:'comode',label:'dressers', img:'comode.png'},
-        {id:'chair',label:'seats', img:'chair.png'},
-        {id:'table',label:'tables', img:'table.png'},
+        {id:'chair2',label:'Стілець', img:'chair2.png'},
+        {id:'sofa',label:'Диван', img:'sofa.png'},
+        {id:'shelves',label:'Полиці', img:'shelves.png'},
+        {id:'comode',label:'Комод', img:'comode.png'},
+        {id:'chair',label:'Крісло', img:'chair.png'},
+        {id:'table',label:'Стіл', img:'table.png'},
       ];
 
       const grid = document.getElementById('productGrid');
@@ -188,9 +195,9 @@
 
       function showSuccess(){
         successRoot.innerHTML = `
-          <div class="success-wrap">
+          <div class="success-wrap" id="successWrap" style="pointer-events:auto;">
             <div style="text-align:center;">
-              <div class="success-msg">Success!</div>
+              <div class="success-msg" id="successMsg">Success!</div>
             </div>
           </div>
           <div class="confetti" id="confetti"></div>
@@ -236,6 +243,17 @@
           confetti.appendChild(piece);
         }
 
+        document.getElementById('successMsg').addEventListener('click', ()=>{
+          const wrap = document.getElementById('successWrap');
+          wrap.remove();
+          document.getElementById('confetti').remove();
+
+          successRoot.innerHTML = `
+            <div class='car-wrap'>
+              <img src='car.png' class='car-move'>
+              <div class='checkmark'>✔</div>
+            </div>`;
+        });
         // let confetti run; keep blurred per requirements
       }
 
